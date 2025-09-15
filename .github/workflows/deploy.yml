@@ -22,7 +22,5 @@ jobs:
         script: |
           rm -rf /var/www/mywebsite/*
           mkdir -p /var/www/mywebsite
-          cat <<'EOF' > /var/www/mywebsite/index.html
-          $(cat index.html)
-          EOF
+          cp -r * /var/www/mywebsite/
           sudo systemctl restart nginx
