@@ -13,14 +13,20 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v3
 
-    - name: Deploy to EC2
+    - name: Copy files to EC2
+      uses: appleboy/scp-action@v0.1.7
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ec2-user
+        key: ${{ secrets.EC2_SSH_KEY }}
+        source: "./*"
+        target: "/var/www/mywebsite"
+
+    - name: Restart Nginx on EC2
       uses: appleboy/ssh-action@v0.1.8
       with:
         host: ${{ secrets.EC2_HOST }}
         username: ec2-user
         key: ${{ secrets.EC2_SSH_KEY }}
         script: |
-          rm -rf /var/www/mywebsite/*
-          mkdir -p /var/www/mywebsite
-          cp -r * /var/www/mywebsite/
           sudo systemctl restart nginx
